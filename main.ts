@@ -10,6 +10,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const WORD = "Hoverer";
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", WORD, "utf8");
+// The entry must be exactly one word: 1-20 ASCII letters, no whitespace
+// or newline, pure ASCII. Fail loudly rather than writing a bad entry.
+if (!/^[A-Za-z]{1,20}$/.test(WORD)) {
+  console.error(`Invalid entry word: ${JSON.stringify(WORD)}`);
+  process.exit(1);
+}
+
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(`${OUTPUT_DIR}/entry.txt`, WORD, "utf8");
